@@ -27,6 +27,10 @@ class Pearly
 
     public static function exceptionErrorHandler($errno, $errstr, $errfile, $errline)
     {
+        if ($errno === E_DEPRECATED || $errno === E_USER_DEPRECATED) {
+            (new \Pearly\Core\Logger())->warning("{$errstr} in {$errfile}:{$errline}");
+            return true;
+        }
         throw new \ErrorException($errstr, 0, $errno, $errfile, $errline);
     }
 

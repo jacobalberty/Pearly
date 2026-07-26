@@ -415,6 +415,35 @@ class VOBase implements \Iterator, \Serializable, \JsonSerializable
         }
     }
 
+    public function __serialize(): array
+    {
+        return array(
+            'val_props' => $this->val_props,
+            'val_prop_defaults' => $this->val_prop_defaults,
+            'props' => $this->props,
+            'values' => $this->values,
+            'mode' => $this->mode,
+        );
+    }
+
+    /**
+     * @SuppressWarnings(PHPMD.UnusedLocalVariable)
+     */
+    public function __unserialize(array $arr): void
+    {
+        $this->val_props = $arr['val_props'];
+        $this->val_prop_defaults = $arr['val_prop_defaults'];
+        $this->props = $arr['props'];
+        $this->values = $arr['values'];
+        $this->mode = $arr['mode'];
+        $this->setEscape(function ($value) {
+            return $value;
+        });
+        foreach ($this->props as $k => $v) {
+            unset($this->$k);
+        }
+    }
+
     public function cleanValues()
     {
         $this->origValues = $this->values;

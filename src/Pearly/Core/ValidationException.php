@@ -30,7 +30,7 @@ class ValidationException extends \Exception
     public function __construct(
         $message,
         $code = 0,
-        Exception $previous = null,
+        ?\Exception $previous = null,
         $messages = array()
     ) {
         parent::__construct($message, $code, $previous);
