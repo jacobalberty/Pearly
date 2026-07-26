@@ -23,6 +23,9 @@ abstract class TemplateViewBase extends HtmlViewBase
      */
     public $title;
 
+    /** @var array Template variables assigned by subclasses' create(), extracted for rendering */
+    protected $vars = array();
+
     /**
      * Constructor function
      *
