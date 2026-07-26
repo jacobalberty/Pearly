@@ -97,7 +97,7 @@ class Member implements \ArrayAccess
      *
      * @return boolean TRUE on success FALSE on failure
      */
-    public function offsetExists($offset)
+    public function offsetExists($offset): bool
     {
         return isset($this->member[$offset]);
     }
@@ -109,7 +109,7 @@ class Member implements \ArrayAccess
      *
      * @return mixed The value at the specified offset
      */
-    public function &offsetGet($offset)
+    public function &offsetGet($offset): mixed
     {
         if (!$this->offsetExists($offset)) {
             $this->member[$offset] = null;
@@ -125,7 +125,7 @@ class Member implements \ArrayAccess
      * @param mixed $offset The offset to assign the value to.
      * @param mixed $value  The value to set.
      */
-    public function offsetSet($offset, $value)
+    public function offsetSet($offset, $value): void
     {
         if (is_null($offset)) {
             $this->member[] = $value;
@@ -141,7 +141,7 @@ class Member implements \ArrayAccess
      *
      * @param mixed $offset The offset to unset.
      */
-    public function offsetUnset($offset)
+    public function offsetUnset($offset): void
     {
         unset($this->member[$offset]);
     }

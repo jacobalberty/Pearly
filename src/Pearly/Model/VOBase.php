@@ -321,7 +321,7 @@ class VOBase implements \Iterator, \Serializable, \JsonSerializable
      *
      * Rewinds back to the first element of the Iterator.
      */
-    public function rewind()
+    public function rewind(): void
     {
         reset($this->values);
     }
@@ -333,7 +333,7 @@ class VOBase implements \Iterator, \Serializable, \JsonSerializable
      *
      * @return mixed Can return any type.
      */
-    public function current()
+    public function current(): mixed
     {
         return $this->__get(key($this->values));
     }
@@ -345,7 +345,7 @@ class VOBase implements \Iterator, \Serializable, \JsonSerializable
      *
      * @return scalar on success, or NULL on failure.
      */
-    public function key()
+    public function key(): mixed
     {
         return key($this->values);
     }
@@ -355,10 +355,9 @@ class VOBase implements \Iterator, \Serializable, \JsonSerializable
      *
      * Moves the current position to the next element.
      */
-    public function next()
+    public function next(): void
     {
-        $next = next($this->values);
-        return $next ? $this->current() : false;
+        next($this->values);
     }
 
     /**
@@ -368,7 +367,7 @@ class VOBase implements \Iterator, \Serializable, \JsonSerializable
      * @return boolean The return value will be casted to boolean and then evaluated.
      *  Returns TRUE on success or FALSE on failure.
      */
-    public function valid()
+    public function valid(): bool
     {
         return key($this->values) !== null;
     }
@@ -376,7 +375,7 @@ class VOBase implements \Iterator, \Serializable, \JsonSerializable
     /**
      * @SuppressWarnings(PHPMD.UnusedLocalVariable)
      */
-    public function jsonSerialize()
+    public function jsonSerialize(): mixed
     {
         $data = [];
         foreach ($this->props as $key => $val) {
@@ -386,7 +385,7 @@ class VOBase implements \Iterator, \Serializable, \JsonSerializable
         return $data;
     }
 
-    public function serialize()
+    public function serialize(): ?string
     {
         return serialize(array(
             'val_props' => $this->val_props,
@@ -400,7 +399,7 @@ class VOBase implements \Iterator, \Serializable, \JsonSerializable
     /**
      * @SuppressWarnings(PHPMD.UnusedLocalVariable)
      */
-    public function unserialize($data)
+    public function unserialize($data): void
     {
         $arr = unserialize($data);
         $this->val_props = $arr['val_props'];

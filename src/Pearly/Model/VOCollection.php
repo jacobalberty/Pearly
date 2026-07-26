@@ -32,7 +32,7 @@ class VOCollection implements \Iterator
      *
      * Sets position back to beginning.
      */
-    public function rewind()
+    public function rewind(): void
     {
         $this->position = 0;
     }
@@ -42,7 +42,7 @@ class VOCollection implements \Iterator
      *
      * Returns the value for the current position.
      */
-    public function current()
+    public function current(): mixed
     {
         return $this->array[$this->position];
     }
@@ -52,7 +52,7 @@ class VOCollection implements \Iterator
      *
      * Returns the key for the current position.
      */
-    public function key()
+    public function key(): mixed
     {
         return $this->array[$this->position]->id;
     }
@@ -62,7 +62,7 @@ class VOCollection implements \Iterator
      *
      * Advances the position to the next position.
      */
-    public function next()
+    public function next(): void
     {
         ++$this->position;
     }
@@ -74,7 +74,7 @@ class VOCollection implements \Iterator
      *
      * @return boolean TRUE if valid FALSE otherwise
      */
-    public function valid()
+    public function valid(): bool
     {
         return isset($this->array[$this->position]);
     }
