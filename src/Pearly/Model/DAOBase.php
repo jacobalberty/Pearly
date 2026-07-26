@@ -15,6 +15,9 @@ class DAOBase extends Base implements IDAO
 {
     private $escapef;
 
+    /** @var \Pearly\Factory\VOFactory Used to build new Value Objects */
+    private $vofactory;
+
     /**
      * Constructor function
      *

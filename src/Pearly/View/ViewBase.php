@@ -25,6 +25,9 @@ abstract class ViewBase extends \Pearly\Core\Base implements IView
     /** @var \Pearly\Factory\DAOFactory The DAOFactory used to build new Data Access Objects */
     private $daofactory;
 
+    /** @var callable|null Escape function assigned by subclasses (e.g. HtmlViewBase, XmlViewBase) */
+    protected $escapef;
+
     /**
      * Constructor function
      *
