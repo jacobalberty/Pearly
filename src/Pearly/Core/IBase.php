@@ -20,5 +20,5 @@ interface IBase
      *
      * @param \Pearly\Core\IRegistry $registry Registry object for this request.
      */
-    public function __construct(IRegistry &$registry = null);
+    public function __construct(?IRegistry &$registry = null);
 }

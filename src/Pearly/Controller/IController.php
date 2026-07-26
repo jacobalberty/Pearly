@@ -25,7 +25,7 @@ interface IController extends IBase
      * @param array                    $auth     Array containing acl for views and controllers.
      * @param \Psr\Log\LoggerInterface $logger   A PSR-3 compliant logger object.
      */
-    public function __construct(IRegistry &$registry = null, array $auth = array(), LoggerInterface $logger = null);
+    public function __construct(?IRegistry &$registry = null, array $auth = array(), ?LoggerInterface $logger = null);
 
     /**
      * Authorization function.

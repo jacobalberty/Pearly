@@ -20,7 +20,7 @@ class DAOBase extends Base implements IDAO
      *
      * @param \Pearly\Core\IRegistry $registry
      */
-    public function __construct(\Pearly\Core\IRegistry &$registry = null)
+    public function __construct(?\Pearly\Core\IRegistry &$registry = null)
     {
         parent::__construct($registry);
 

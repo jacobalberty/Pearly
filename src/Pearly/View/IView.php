@@ -22,7 +22,7 @@ interface IView extends IBase
      * @param \Pearly\Core\IRegistry $registry
      * @param Array $auth array containing acl for views and controllers.
      */
-    public function __construct(IRegistry &$registry = null, array $auth = array());
+    public function __construct(?IRegistry &$registry = null, array $auth = array());
 
     /**
      * Used to execute the view.

@@ -30,7 +30,7 @@ abstract class ReportBase extends Base implements IReport
      *
      * @param \Pearly\Core\IRegistry $registry Registry object for this request.
      */
-    public function __construct(\Pearly\Core\IRegistry &$registry = null)
+    public function __construct(?\Pearly\Core\IRegistry &$registry = null)
     {
         parent::__construct($registry);
 

@@ -39,7 +39,7 @@ abstract class ControllerBase extends Base implements IController
      * @param array                    $auth     Array containing acl for views and controllers.
      * @param \Psr\Log\LoggerInterface $logger   LoggerInterface to use for this instance.
      */
-    public function __construct(IRegistry &$registry = null, array $auth = array(), LoggerInterface $logger = null)
+    public function __construct(?IRegistry &$registry = null, array $auth = array(), ?LoggerInterface $logger = null)
     {
         $this->logger = is_null($logger) ? \Pearly\Factory\LoggerFactory::build() : $logger;
 

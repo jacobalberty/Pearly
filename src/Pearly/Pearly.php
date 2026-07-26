@@ -8,7 +8,7 @@ namespace Pearly;
 
 class Pearly
 {
-    public static function run($dir = __DIR__, \Psr\Http\Message\ServerRequestInterface $serverRequest)
+    public static function run($dir, \Psr\Http\Message\ServerRequestInterface $serverRequest)
     {
         mb_internal_encoding('UTF-8');
         mb_http_output('UTF-8');
