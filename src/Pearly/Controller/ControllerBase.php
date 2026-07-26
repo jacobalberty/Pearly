@@ -102,13 +102,13 @@ abstract class ControllerBase extends Base implements IController
 //            $_POST['__NAME__'] = '$_POST';
             $url = call_user_func_array(array($this, $fname), array_merge(array($parsedBody), $params));
         } catch (\ErrorException $e) {
-            $this->addMessage('['.strftime('%c').'] ' . $this->doExceptionMessage($e) . PHP_EOL);
+            $this->addMessage('['.date('D M j H:i:s Y').'] ' . $this->doExceptionMessage($e) . PHP_EOL);
             $this->logger->error(
                 "Caught Error: '" . $e->getMessage()
                 . "' In file: '" . $e->getFile()
                 . "' On Line: '" . $e->getLine()
                 . "' with controller='" . get_class($this)
-                . "' and action='${fname}' "
+                . "' and action='{$fname}' "
                 . "and _POST=".var_export($parsedBody, true)
             );
 

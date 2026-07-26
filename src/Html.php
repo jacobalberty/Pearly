@@ -36,7 +36,7 @@ class Html
      *  An optional keyed array containing additional html attributes to be given to the element.
      * @return string A string containing the generated html.
      */
-    public static function checkBox($name, $ischecked, Array $attributes = null)
+    public static function checkBox($name, $ischecked, ?Array $attributes = null)
     {
         if ($ischecked) {
             $attributes['checked'] = 'checked';
@@ -58,7 +58,7 @@ class Html
         $attr = '';
         foreach ($attributes as $k => $v) {
             if ($v !== null)
-                $attr .= "{$k}=\"${v}\" ";
+                $attr .= "{$k}=\"{$v}\" ";
         }
         return "<input {$attr} />";
     }
@@ -89,7 +89,7 @@ class Html
         $attributes['name'] = $name;
         $attributes['id']   = $name;
         foreach ($attributes as $k => $v) {
-            $attr .= "{$k}=\"${v}\" ";
+            $attr .= "{$k}=\"{$v}\" ";
         }
         $result .= "<select {$attr}>" . $term;
         if (!empty($blank)) {

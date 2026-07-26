@@ -21,7 +21,7 @@ class VOFactory
      *  The registry to use for construction, if none is set then one will be created.
      * @SuppressWarnings(PHPMD.StaticAccess)
      */
-    public function __construct(\Pearly\Core\IRegistry $registry = null)
+    public function __construct(?\Pearly\Core\IRegistry $registry = null)
     {
         if ($registry === null) {
             $registry = RegistryFactory::build();

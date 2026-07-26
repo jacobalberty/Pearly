@@ -14,7 +14,8 @@
     "prefer-stable": true,
     "autoload": {
         "psr-4": {
-            "Pearly\\":         "src/Pearly"
+            "Pearly\\":         "src/Pearly",
+            "tureki\\":         "src/tureki"
         },
         "classmap": [
             "src/Http.php",
@@ -23,13 +24,11 @@
         "files": [ "src/functions.inc.php"]
     },
     "require": {
-        "php": ">=5.5.0",
+        "php": ">=8.5",
         "ext-mbstring": "*",
         "ext-intl": "*",
-        "psr/log": "^1.0",
-        "tureki/phpcc": ">=1.0.5",
-        "istom1n/fpdi-tfpdf": "^1.0",
-        "psr/http-message": "^1.0",
-        "paragonie/random_compat": "^1.1"
+        "psr/log": "^1.1.4",
+        "setasign/tfpdf": "^1.33",
+        "psr/http-message": "^1.1 || ^2.0"
     }
 }

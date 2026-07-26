@@ -179,7 +179,7 @@ abstract class HtmlViewBase extends ViewBase
             if (empty($ts) || is_numeric($ts)) {
                 if ($ts & 0b001) {
                     $js = substr($fname, 3, strlen($fname)-6);
-                    $fts = filemtime(CORE_PATH."/${fname}");
+                    $fts = filemtime(CORE_PATH."/{$fname}");
                     if ($fts > $ats || empty($ats)) {
                         $ats = $fts;
                     }

@@ -13,7 +13,7 @@ namespace Pearly\Report\PDF;
  *
  * This class implements any features necessary for the reporting engine.
  */
-class RPDF extends \fpdi\tfpdf
+class RPDF extends \tFPDF
 {
     /** @var callback Footer callback to allow defining a footer without inheriting from this class */
     public $cFooter = null;
@@ -457,6 +457,7 @@ class RPDF extends \fpdi\tfpdf
     private $U=0;
     private $HREF='';
     private $fontList=array("Times", "Courier");
+    private $fontlist=array();
     private $PRE=false;
     private $issetfont=false;
     private $issetcolor=false;
